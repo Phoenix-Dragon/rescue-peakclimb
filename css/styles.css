@@ -9,7 +9,8 @@ body {
 }
 
 .page-shell {
-  width: 1120px;
+  width: min(100%-2rem, 780rem);
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -22,7 +23,8 @@ body {
 }
 
 .header-inner {
-  width: 1120px;
+  width: min(100%-2rem, 780rem);
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
@@ -63,10 +65,10 @@ body {
   cursor: pointer;
 }
 
-/* Section Hero */
 .hero-section {
-  height: 100vh;
-  overflow: hidden;
+  min-block-size:100dvh;
+  height: auto;
+  overflow: visible;
   background-color: #f8fafc;
   display: flex;
   align-items: center;
@@ -78,6 +80,7 @@ body {
   gap: 32px;
   align-items: center;
 }
+
 
 @keyframes aggressiveBounce {
   0%, 100% { transform: translateY(0) scale(1); }
@@ -149,7 +152,6 @@ body {
   border-radius: 12px;
 }
 
-/* Sections de contenu */
 .content-section {
   padding: 48px 0;
 }
@@ -176,7 +178,6 @@ body {
   gap: 20px;
 }
 
-/* Cartes des secteurs */
 .wall-card {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -218,7 +219,6 @@ body {
   opacity: 1;
 }
 
-/* Tableau des tarifs */
 .pricing-table {
   width: 820px;
   border-collapse: collapse;
@@ -237,7 +237,6 @@ body {
   color: #ffffff;
 }
 
-/* Formulaire de rappel */
 .callback-form {
   display: flex;
   gap: 10px;
@@ -263,11 +262,21 @@ body {
   cursor: pointer;
 }
 
-/* Pied de page */
 .site-footer {
   background-color: #f3f4f6;
   color: #a3a3a3;
   padding: 24px 0;
   text-align: center;
-  font-size: 13px;
+  font-size: 1rem;
 }
+
+
+@media (min-width: 48rem) {
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .walls-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .main-with-sidebar { grid-template-columns: 1fr 260px; }
+}
+
+
